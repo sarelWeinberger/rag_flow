@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  postgres_for_ragflow:
+    image: postgres:15 # You can use a specific version, e.g., postgres:15
+    container_name: postgres_for_ragflow
+    restart: always
+    environment:
+      # These variables will be used to create the database and user on first run
+      POSTGRES_DB: ragflow_db      # The name of the database to create
+      POSTGRES_USER: ragflow_user  # The username to create
+      POSTGRES_PASSWORD: 1a2s3d4fP! # CHANGE THIS to a secure password
+    ports:
+      # Maps port 5432 inside the container to port 5433 on your local machine
+      # We use 5433 to avoid conflicts if you have another Postgres running.
+      - "5433:5432"
+    volumes:
+      # This saves your data on your local machine so it persists if the container is removed
+      - ./postgres-data:/var/lib/postgresql/data
+    networks: # <-- ADD THIS SECTION
+      - docker_ragflow
+
+volumes:
+  postgres-data:
+
+  # Add this whole section at the bottom of the file
+networks:
+  docker_ragflow:
+    external: true
