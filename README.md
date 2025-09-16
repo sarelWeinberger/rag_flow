@@ -5,6 +5,7 @@ This guide provides comprehensive instructions for pre-deployment setup, configu
 ## Table of Contents
 - [⚙️ Pre-Deployment: Modifying the Executor Timeout](#️-pre-deployment-modifying-the-executor-timeout)
 - [🔑 Configuration: API Keys & Credentials](#-configuration-api-keys--credentials)
+- [🚀 Running the Project](#-running-the-project)
 - [📦 Data Migration: Docker Compose Volumes](#-data-migration-docker-compose-volumes)
 - [👤 Test User Accounts](#-test-user-accounts)
 - [🗺️ Agent Architecture Overview](#️-agent-architecture-overview)
@@ -67,6 +68,50 @@ Update your environment variables or configuration files with the following API 
 *   **Gemini API Key:** `AIzaSyDi4Lypc0Dc8PVJt1KLH10K5eAYPXeM5gU`
 *   **Jina Reranker Key:** `jina_3687f2e0b0e14443b0ff58e1462e94b3LGV0_hzV8eRP-ssQ4oXproZ2aT43`
 *   **SerpAPI Key:** `d8a7317707aff5d241bca164f7068c653eda201299d70bc59a7f4112874edf60`
+
+---
+
+## 🚀 Running the Project
+
+The project architecture consists of three distinct service groups that must be started independently. Follow the sequence below from your project's root directory.
+
+### **Step 1: Start the RAGFlow Core Services**
+This command starts the main RAGFlow application, including the web UI, API server, and task executors.
+
+1.  Navigate to the RAGFlow docker directory:
+    ```bash
+    cd ragflow/docker/
+    ```
+2.  Start the services in detached mode:
+    ```bash
+    docker compose up -d
+    ```
+
+### **Step 2: Start the Primary Data Database**
+This command starts the PostgreSQL database that holds the business data your agent will query.
+
+1.  Navigate back to the project's root directory:
+    ```bash
+    cd ../..
+    ```
+2.  Start the database service:
+    ```bash
+    docker compose up -d
+    ```
+
+### **Step 3: Start the User Permissions Database**
+This command starts the second PostgreSQL database responsible for managing user accounts and their data access permissions.
+
+1.  Navigate to the `users` directory:
+    ```bash
+    cd users/
+    ```
+2.  Start the service using its specific compose file:
+    ```bash
+    docker compose -f docker-compose2.yml up -d
+    ```
+
+After completing these three steps, all required services will be running, and the platform will be fully operational. You can verify that all containers are running with the `docker ps` command.
 
 ---
 
