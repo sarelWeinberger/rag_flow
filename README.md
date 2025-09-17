@@ -624,3 +624,5 @@ Synthesizes internal data and external web search results into a comprehensive f
 #### **Step 14: Final_Answer** (`Message Node`)
 Delivers the final, synthesized answer to the user.
 *   **Returns:** `{Final_Answer_Agent:content}`
+
+*   traces in langfuse: https://cloud.langfuse.com/project/cmf98xlwn00qfad07d7kfs01w/traces
