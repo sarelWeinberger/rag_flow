@@ -194,6 +194,9 @@ If the official method fails, follow these steps using a `bash` or `git bash` te
 *   **Yehonatan User**
     *   **Username:** `wepabey622@fanwn.com`
     *   **Password:** `1a2s3d4fP!`
+*   **Eran User**
+    *   **Username:** `xabopi6246@artvara.com`
+    *   **Password:** `1a2s3d4fP!`
 
 ---
 
